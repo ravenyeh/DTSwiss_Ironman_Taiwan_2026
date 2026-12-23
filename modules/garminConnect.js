@@ -3,7 +3,11 @@
 const GARMIN_SESSION_KEY = 'garmin_session_id';
 const GARMIN_TOKEN_KEY = 'garmin_oauth2_token';
 const GARMIN_USER_KEY = 'garmin_user_info';
-const GARMIN_CREDS_KEY = 'garmin_credentials';  // For quick re-login
+const GARMIN_CREDS_KEY = 'garmin_credentials';  // Legacy key only: passwords are no longer stored
+
+// Community sharing: never keep a Garmin password in the browser.
+// Clear any plaintext credentials saved by older versions.
+try { localStorage.removeItem(GARMIN_CREDS_KEY); } catch (e) { /* ignore */ }
 
 // MFA state - in-memory only, never stored in localStorage
 let pendingMfaSession = null;
@@ -79,11 +83,10 @@ export function getGarminCredentials() {
     }
 }
 
-// Set credentials to localStorage
+// Passwords are intentionally NOT stored (community version).
+// Kept as a no-op so older call sites cannot persist credentials.
 export function setGarminCredentials(email, password) {
-    if (email && password) {
-        localStorage.setItem(GARMIN_CREDS_KEY, JSON.stringify({ email, password }));
-    }
+    clearGarminCredentials();
 }
 
 // Clear stored credentials
@@ -91,11 +94,11 @@ export function clearGarminCredentials() {
     localStorage.removeItem(GARMIN_CREDS_KEY);
 }
 
-// Check if we have valid login state (credentials + user info)
+// Check if we have valid login state (unexpired token + user info; no password stored)
 export function hasValidLogin() {
-    const creds = getGarminCredentials();
+    const token = getGarminToken();
     const user = getGarminUser();
-    return !!(creds && creds.email && creds.password && user);
+    return !!(token && !isTokenExpired(token) && user);
 }
 
 // Check if MFA is pending
@@ -419,8 +422,8 @@ export async function directImportToGarmin(dayIndex, trainingData, convertToGarm
         }
 
         if (data.success) {
-            // Save credentials for quick re-login
-            setGarminCredentials(email, password);
+            // Password is not stored; only the OAuth token is kept in this browser
+            clearGarminCredentials();
             clearMfaState();
             updateGarminStatus('✅ ' + (data.message || '匯入成功！'), false);
             setTimeout(() => {
@@ -495,12 +498,8 @@ export async function submitMfaCode(showWorkoutModal) {
         const data = await response.json();
 
         if (data.success) {
-            // Save credentials and clear MFA state
-            const email = document.getElementById('garminEmail')?.value;
-            const password = document.getElementById('garminPassword')?.value;
-            if (email && password) {
-                setGarminCredentials(email, password);
-            }
+            // Password is not stored; only the OAuth token is kept in this browser
+            clearGarminCredentials();
             if (data.oauth2Token) setGarminToken(data.oauth2Token);
             if (data.user) setGarminUser(data.user);
 
@@ -536,11 +535,11 @@ export async function submitMfaCode(showWorkoutModal) {
     }
 }
 
-// Import using stored credentials (direct to /api/garmin/import) - supports MFA
+// Import using the stored OAuth token (no password is stored) - supports MFA re-login
 export async function importWithCredentials(dayIndex, trainingData, convertToGarminWorkout, clearLoginAndShowForm, showWorkoutModal) {
-    const creds = getGarminCredentials();
-    if (!creds || !creds.email || !creds.password) {
-        updateGarminStatus('登入憑證不存在，請重新登入', true);
+    const token = getGarminToken();
+    if (!token || isTokenExpired(token)) {
+        updateGarminStatus('登入已過期，請重新輸入 Garmin 帳密匯入', true);
         clearLoginAndShowForm();
         return;
     }
@@ -577,8 +576,7 @@ export async function importWithCredentials(dayIndex, trainingData, convertToGar
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                email: creds.email,
-                password: creds.password,
+                oauth2Token: token,
                 workouts: workoutPayloads
             })
         });

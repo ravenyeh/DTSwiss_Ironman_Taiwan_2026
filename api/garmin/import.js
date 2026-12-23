@@ -6,7 +6,6 @@ const { GarminConnect } = require('garmin-connect');
 //   Step 2: Send mfaSession/mfaCode/workouts → completes import
 module.exports = async (req, res) => {
     // Enable CORS
-    res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -19,7 +18,7 @@ module.exports = async (req, res) => {
     }
 
     try {
-        const { email, password, workouts, mfaSession, mfaCode } = req.body;
+        const { email, password, workouts, mfaSession, mfaCode, oauth2Token } = req.body;
 
         // Step 2: MFA verification (no credentials needed)
         if (mfaSession && mfaCode) {
@@ -60,6 +59,28 @@ module.exports = async (req, res) => {
             }
 
             // MFA verified, import workouts
+            return await importWorkouts(GC, workouts, res);
+        }
+
+        // Token-based import (password is never stored by the client)
+        if (oauth2Token && oauth2Token.access_token) {
+            if (!workouts || !Array.isArray(workouts) || workouts.length === 0) {
+                return res.status(400).json({
+                    success: false,
+                    error: '請提供訓練資料'
+                });
+            }
+            if (oauth2Token.expires && oauth2Token.expires < Date.now()) {
+                return res.status(401).json({
+                    success: false,
+                    error: 'Token 已過期，請重新登入',
+                    expired: true
+                });
+            }
+            const GC = new GarminConnect();
+            if (GC.client) {
+                GC.client.oauth2Token = oauth2Token;
+            }
             return await importWorkouts(GC, workouts, res);
         }
 

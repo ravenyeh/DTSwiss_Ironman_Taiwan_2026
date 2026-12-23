@@ -27,7 +27,7 @@ export function convertToZWO(workout) {
     }
 
     let zwoContent = `<workout_file>
-    <author>DTSwiss Ironman Taiwan 2026</author>
+    <author>DTSwiss IRONMAN Penghu 2027</author>
     <name>${escapeXml(workout.workoutName)}</name>
     <description>${escapeXml(workout.description || '')}</description>
     <sportType>bike</sportType>

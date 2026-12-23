@@ -81,7 +81,7 @@
                             <label for="raceSelect">比賽</label>
                             <select id="raceSelect">
                                 <option value="">-- 請選擇比賽 --</option>
-                                <option value="roth">2026 Challenge Roth (7/5)</option>
+                                <option value="penghu2027">2027 IRONMAN Penghu (4/11)</option>
                             </select>
                         </div>
                     </div>
@@ -147,6 +147,7 @@
                 <div class="summary-content">
                     <span class="summary-label">⚙️ 課表已依照您的設定客製化：</span>
                     <div class="summary-values" id="summaryValues">
+                        <span class="value-item">🎯 目標: <strong id="displayGoal">11:45 A目標</strong></span>
                         <span class="value-item"><img src="images/cycling.png" alt="FTP"> FTP: <strong id="displayFTP">190</strong>W</span>
                         <span class="value-item"><img src="images/run.png" alt="配速"> 馬拉松: <strong id="displayRunPace">4:30</strong>/km</span>
                         <span class="value-item"><img src="images/swim.png" alt="CSS"> CSS: <strong id="displayCSS">2:30</strong>/100m</span>
@@ -158,8 +159,21 @@
             <!-- User Settings Panel (collapsible) -->
             <div class="user-settings-panel" id="settingsPanel" style="display: none;">
                 <h3 class="settings-title">個人化訓練設定</h3>
-                <p class="settings-desc">輸入您的能力數據，課表將自動調整為對應的功率與配速區間</p>
+                <p class="settings-desc">先選個人目標，再填個人能力數值（FTP、馬拉松配速、CSS），課表將自動調整為對應的功率與配速區間；數值請填實測值，預設值僅供參考</p>
                 <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="userGoal">🎯 個人目標</label>
+                        <div class="input-group">
+                            <select id="userGoal">
+                                <option value="finish">完賽優先</option>
+                                <option value="sub13">Sub-13（12:55）</option>
+                                <option value="sub12">Sub-12（11:57）</option>
+                                <option value="goal1145" selected>11:45 A目標</option>
+                                <option value="goal1130">11:30 挑戰</option>
+                            </select>
+                        </div>
+                        <span class="setting-hint">比賽日分段目標會依所選目標更新</span>
+                    </div>
                     <div class="setting-item">
                         <label>
                             <img src="images/cycling.png" class="setting-icon" alt="自行車">
@@ -215,10 +229,10 @@
                         </div>
                         <p class="phase-description">建立有氧基礎，循序漸進</p>
                         <div class="card-content">
-                            <div class="card-stat"><span class="label">游泳</span><span class="value">6-8km</span></div>
-                            <div class="card-stat"><span class="label">自行車</span><span class="value">180-250km</span></div>
-                            <div class="card-stat"><span class="label">跑步</span><span class="value">30-45km</span></div>
-                            <div class="card-stat total"><span class="label">總時數</span><span class="value">14-18h</span></div>
+                            <div class="card-stat"><span class="label">游泳</span><span class="value">4-6km</span></div>
+                            <div class="card-stat"><span class="label">自行車</span><span class="value">120-190km</span></div>
+                            <div class="card-stat"><span class="label">跑步</span><span class="value">19-28km</span></div>
+                            <div class="card-stat total"><span class="label">總時數</span><span class="value">9-14h</span></div>
                         </div>
                     </div>
                     <div class="summary-card" data-phase="build">
@@ -231,10 +245,10 @@
                         </div>
                         <p class="phase-description">重建訓練量，打好有氧基礎</p>
                         <div class="card-content">
-                            <div class="card-stat"><span class="label">游泳</span><span class="value">8-10km</span></div>
-                            <div class="card-stat"><span class="label">自行車</span><span class="value">250-300km</span></div>
-                            <div class="card-stat"><span class="label">跑步</span><span class="value">40-50km</span></div>
-                            <div class="card-stat total"><span class="label">總時數</span><span class="value">18-21h</span></div>
+                            <div class="card-stat"><span class="label">游泳</span><span class="value">6-8km</span></div>
+                            <div class="card-stat"><span class="label">自行車</span><span class="value">200-240km</span></div>
+                            <div class="card-stat"><span class="label">跑步</span><span class="value">29-37km</span></div>
+                            <div class="card-stat total"><span class="label">總時數</span><span class="value">14-18h</span></div>
                         </div>
                     </div>
                     <div class="summary-card featured" data-phase="strengthen">
@@ -247,10 +261,10 @@
                         </div>
                         <p class="phase-description">最大訓練量，專項能力突破</p>
                         <div class="card-content">
-                            <div class="card-stat"><span class="label">游泳</span><span class="value">12-14km</span></div>
-                            <div class="card-stat"><span class="label">自行車</span><span class="value">350-400km</span></div>
-                            <div class="card-stat"><span class="label">跑步</span><span class="value">55-60km</span></div>
-                            <div class="card-stat total"><span class="label">總時數</span><span class="value">23-26h</span></div>
+                            <div class="card-stat"><span class="label">游泳</span><span class="value">8.5-12km</span></div>
+                            <div class="card-stat"><span class="label">自行車</span><span class="value">255-300km</span></div>
+                            <div class="card-stat"><span class="label">跑步</span><span class="value">49-64km</span></div>
+                            <div class="card-stat total"><span class="label">總時數</span><span class="value">19-25h</span></div>
                         </div>
                     </div>
                     <div class="summary-card" data-phase="peak">
@@ -263,10 +277,10 @@
                         </div>
                         <p class="phase-description">半程模擬賽，驗證策略</p>
                         <div class="card-content">
-                            <div class="card-stat"><span class="label">游泳</span><span class="value">12-13km</span></div>
-                            <div class="card-stat"><span class="label">自行車</span><span class="value">320-340km</span></div>
-                            <div class="card-stat"><span class="label">跑步</span><span class="value">50-52km</span></div>
-                            <div class="card-stat total"><span class="label">總時數</span><span class="value">21-22h</span></div>
+                            <div class="card-stat"><span class="label">游泳</span><span class="value">7-8.5km</span></div>
+                            <div class="card-stat"><span class="label">自行車</span><span class="value">240-260km</span></div>
+                            <div class="card-stat"><span class="label">跑步</span><span class="value">40-48km</span></div>
+                            <div class="card-stat total"><span class="label">總時數</span><span class="value">17-19.5h</span></div>
                         </div>
                     </div>
                     <div class="summary-card" data-phase="taper">
@@ -274,15 +288,15 @@
                             <span class="phase-icon">🎯</span>
                             <div class="phase-info">
                                 <h4>減量期</h4>
-                                <span class="phase-weeks">Week 19-20</span>
+                                <span class="phase-weeks">Week 19-20（不含比賽日）</span>
                             </div>
                         </div>
                         <p class="phase-description">恢復能量，迎接比賽</p>
                         <div class="card-content">
-                            <div class="card-stat"><span class="label">游泳</span><span class="value">4-8km</span></div>
-                            <div class="card-stat"><span class="label">自行車</span><span class="value">80-200km</span></div>
-                            <div class="card-stat"><span class="label">跑步</span><span class="value">15-35km</span></div>
-                            <div class="card-stat total"><span class="label">總時數</span><span class="value">6-13h</span></div>
+                            <div class="card-stat"><span class="label">游泳</span><span class="value">3.5-6km</span></div>
+                            <div class="card-stat"><span class="label">自行車</span><span class="value">60-190km</span></div>
+                            <div class="card-stat"><span class="label">跑步</span><span class="value">13-35km</span></div>
+                            <div class="card-stat total"><span class="label">總時數</span><span class="value">6-14h</span></div>
                         </div>
                     </div>
                 </div>
@@ -293,19 +307,19 @@
                     </div>
                     <div class="total-item">
                         <span class="total-label">總游泳量</span>
-                        <span class="total-value">139km</span>
+                        <span class="total-value">143.3km</span>
                     </div>
                     <div class="total-item">
                         <span class="total-label">總自行車量</span>
-                        <span class="total-value">3,910km</span>
+                        <span class="total-value">4,270km</span>
                     </div>
                     <div class="total-item">
                         <span class="total-label">總跑步量</span>
-                        <span class="total-value">622km</span>
+                        <span class="total-value">759.2km</span>
                     </div>
                     <div class="total-item">
                         <span class="total-label">總訓練時數</span>
-                        <span class="total-value">263h</span>
+                        <span class="total-value">323.5h</span>
                     </div>
                 </div>
 
@@ -323,6 +337,7 @@
                 <h3>每日訓練計劃</h3>
                 <div class="schedule-filters">
                     <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="基礎期">基礎期</button>
                     <button class="filter-btn" data-filter="建構期">建構期</button>
                     <button class="filter-btn" data-filter="強化期">強化期</button>
                     <button class="filter-btn" data-filter="巔峰期">巔峰期</button>
@@ -350,6 +365,18 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Race Day Section -->
+    <section id="race-day" class="section race-day-section">
+        <div class="container">
+            <h2 class="section-title">比賽日</h2>
+            <div class="weekly-summary">
+                <p><strong>2027 IRONMAN Penghu</strong>｜2027年4月11日（星期日）06:00｜澎湖，台灣</p>
+                <p id="raceGoalSummary">目標 11:45 A目標（11:45:00）：游泳 3.8km 1:30:00｜T1+T2 0:12:00｜自行車 180km 6:05:00｜跑步 42.2km 3:58:00</p>
+                <p>澎湖賽道重點：海泳浪況、自行車側風與跨海大橋風勢、跑步高溫與補給紀律。前段配速守上限，後段不抽筋、不走路。</p>
             </div>
         </div>
     </section>

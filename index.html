@@ -75,13 +75,15 @@
             <div class="race-settings-modal" id="raceSettingsModal">
                 <div class="race-settings-content">
                     <h3>選擇比賽</h3>
-                    <p class="settings-hint">選擇您的目標比賽，系統會自動設定倒數計時</p>
+                    <p class="settings-hint">選擇您的目標比賽，倒數與整份課表日期會自動平移到該賽事</p>
                     <div class="race-settings-form">
                         <div class="form-group">
                             <label for="raceSelect">比賽</label>
                             <select id="raceSelect">
                                 <option value="">-- 請選擇比賽 --</option>
                                 <option value="penghu2027">2027 IRONMAN Penghu (4/11)</option>
+                                <option value="puyuma2027">2027 臺東普悠瑪 226 (3/27)</option>
+                                <option value="ct2027">2027 Challenge Taiwan 226 (4/24)</option>
                             </select>
                         </div>
                     </div>
@@ -374,9 +376,9 @@
         <div class="container">
             <h2 class="section-title">比賽日</h2>
             <div class="weekly-summary">
-                <p><strong>2027 IRONMAN Penghu</strong>｜2027年4月11日（星期日）06:00｜澎湖，台灣</p>
+                <p id="raceDayTitle"><strong>2027 IRONMAN Penghu</strong>｜2027年4月11日（星期日）｜澎湖，台灣</p>
                 <p id="raceGoalSummary">目標 11:45 A目標（11:45:00）：游泳 3.8km 1:30:00｜T1+T2 0:12:00｜自行車 180km 6:05:00｜跑步 42.2km 3:58:00</p>
-                <p>澎湖賽道重點：海泳浪況、自行車側風與跨海大橋風勢、跑步高溫與補給紀律。前段配速守上限，後段不抽筋、不走路。</p>
+                <p id="raceDayNote">澎湖賽道重點：海泳浪況、自行車側風與跨海大橋風勢、跑步高溫與補給紀律。前段配速守上限，後段不抽筋、不走路。</p>
             </div>
         </div>
     </section>

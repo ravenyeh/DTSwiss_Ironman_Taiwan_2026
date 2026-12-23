@@ -382,7 +382,23 @@ const RACES = {
     penghu2027: {
         name: '2027 IRONMAN Penghu',
         date: '2027-04-11T06:00:00+08:00',
-        displayDate: '2027年4月11日'
+        displayDate: '2027年4月11日（星期日）',
+        location: '澎湖，台灣',
+        note: '澎湖賽道重點：海泳浪況、自行車側風與跨海大橋風勢、跑步高溫與補給紀律。前段配速守上限，後段不抽筋、不走路。'
+    },
+    puyuma2027: {
+        name: '2027 臺東普悠瑪 226',
+        date: '2027-03-27T06:00:00+08:00',
+        displayDate: '2027年3月27日（星期六）',
+        location: '臺東活水湖，台灣',
+        note: '普悠瑪賽道重點：活水湖游泳、臺東海岸公路自行車的風勢與起伏、森林公園跑步。前段配速守上限，後段不抽筋、不走路。'
+    },
+    ct2027: {
+        name: '2027 Challenge Taiwan 226',
+        date: '2027-04-24T06:00:00+08:00',
+        displayDate: '2027年4月24日（星期六）',
+        location: '臺東活水湖，台灣',
+        note: 'Challenge Taiwan 賽道重點：活水湖游泳、臺東海岸公路自行車的風勢與起伏、森林公園跑步。前段配速守上限，後段不抽筋、不走路。'
     }
 };
 
@@ -393,20 +409,10 @@ function getRaceSettings() {
     if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed.raceKey && RACES[parsed.raceKey]) {
-            return {
-                raceKey: parsed.raceKey,
-                name: RACES[parsed.raceKey].name,
-                date: RACES[parsed.raceKey].date,
-                displayDate: RACES[parsed.raceKey].displayDate
-            };
+            return { raceKey: parsed.raceKey, ...RACES[parsed.raceKey] };
         }
     }
-    return {
-        raceKey: DEFAULT_RACE_KEY,
-        name: RACES[DEFAULT_RACE_KEY].name,
-        date: RACES[DEFAULT_RACE_KEY].date,
-        displayDate: RACES[DEFAULT_RACE_KEY].displayDate
-    };
+    return { raceKey: DEFAULT_RACE_KEY, ...RACES[DEFAULT_RACE_KEY] };
 }
 
 function saveRaceSettings(raceKey) {
@@ -418,8 +424,8 @@ function saveRaceSettings(raceKey) {
         displayDate: RACES[raceKey].displayDate
     };
     localStorage.setItem('raceSettings', JSON.stringify(settings));
-    updateRaceDisplay();
-    updateCountdown();
+    // Reload so the whole schedule re-shifts from the base plan to this race date
+    window.location.reload();
 }
 
 function updateRaceDisplay() {
@@ -452,6 +458,11 @@ function updateRaceDisplay() {
 
     // Update page title
     document.title = settings.name + ' - 訓練計劃';
+
+    const raceDayTitleEl = document.getElementById('raceDayTitle');
+    if (raceDayTitleEl) raceDayTitleEl.innerHTML = `<strong>${settings.name}</strong>｜${settings.displayDate}｜${settings.location}`;
+    const raceDayNoteEl = document.getElementById('raceDayNote');
+    if (raceDayNoteEl && settings.note) raceDayNoteEl.textContent = settings.note;
 
     // Update footer copyright
     const footerEl = document.getElementById('footerCopyright');
@@ -507,6 +518,27 @@ function initRaceSettingsModal() {
 // ============================================
 // Countdown & Today's Training
 // ============================================
+
+// Base plan race day is 2027-04-11 (Penghu). Selecting another race shifts
+// every training date by the same offset; weekday labels follow the new dates.
+function shiftScheduleToRace() {
+    const settings = getRaceSettings();
+    const base = new Date('2027-04-11T00:00:00+08:00');
+    const target = new Date(settings.date);
+    const deltaDays = Math.round((target - base) / 86400000);
+    if (!deltaDays) return;
+    const weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    trainingData.forEach(item => {
+        const d = new Date(item.date);
+        d.setDate(d.getDate() + deltaDays);
+        item.date = `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+        item.day = item.day.replace(/\(週.\)/, `(${weekdays[d.getDay()]})`);
+        if (item.type === '比賽日') {
+            item.content = item.content.replace(/🏆 [^🏆]+ 🏆/, `🏆 ${settings.name} 🏆`);
+        }
+    });
+}
 
 function updateCountdown() {
     const settings = getRaceSettings();
@@ -657,6 +689,8 @@ function initWeeklyMileageChart() {
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Shift the whole schedule so race day lands on the selected race
+    shiftScheduleToRace();
     // Initialize race settings first
     updateRaceDisplay();
     initRaceSettingsModal();

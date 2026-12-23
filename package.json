@@ -1,7 +1,7 @@
 {
   "name": "ironman-penghu-training-plan",
-  "version": "1.0.0",
-  "description": "2026 IRONMAN 澎湖 90天訓練計劃 - DT Swiss",
+  "version": "2.0.0",
+  "description": "2027 IRONMAN Penghu 20週訓練計劃 - DT Swiss",
   "main": "index.html",
   "scripts": {
     "start": "npx serve .",

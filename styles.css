@@ -800,7 +800,7 @@ body {
 
 .settings-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 25px;
     margin-bottom: 25px;
 }
@@ -840,7 +840,8 @@ body {
     background: var(--card-bg);
 }
 
-.input-group input {
+.input-group input,
+.input-group select {
     flex: 1;
     padding: 12px 15px;
     border: none;
@@ -851,7 +852,8 @@ body {
     width: 100%;
 }
 
-.input-group input:focus {
+.input-group input:focus,
+.input-group select:focus {
     outline: none;
 }
 
@@ -2616,7 +2618,7 @@ body {
     }
 
     .comparison-table .table-row .col:nth-child(2)::before {
-        content: "2026目標：";
+        content: "2027目標：";
         color: var(--text-light);
         font-weight: 500;
     }
@@ -2628,7 +2630,7 @@ body {
     }
 
     .comparison-table .table-row .col:nth-child(4)::before {
-        content: "2025成績：";
+        content: "2026成績：";
         color: var(--text-light);
         font-weight: 500;
     }

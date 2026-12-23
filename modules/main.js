@@ -379,10 +379,14 @@ function formatStepTarget(step, sportType) {
 // ============================================
 
 const RACES = {
-    roth: { name: '2026 Challenge Roth', date: 'July 5, 2026' }
+    penghu2027: {
+        name: '2027 IRONMAN Penghu',
+        date: '2027-04-11T06:00:00+08:00',
+        displayDate: '2027年4月11日'
+    }
 };
 
-const DEFAULT_RACE_KEY = 'roth';
+const DEFAULT_RACE_KEY = 'penghu2027';
 
 function getRaceSettings() {
     const saved = localStorage.getItem('raceSettings');
@@ -392,14 +396,16 @@ function getRaceSettings() {
             return {
                 raceKey: parsed.raceKey,
                 name: RACES[parsed.raceKey].name,
-                date: RACES[parsed.raceKey].date
+                date: RACES[parsed.raceKey].date,
+                displayDate: RACES[parsed.raceKey].displayDate
             };
         }
     }
     return {
         raceKey: DEFAULT_RACE_KEY,
         name: RACES[DEFAULT_RACE_KEY].name,
-        date: RACES[DEFAULT_RACE_KEY].date
+        date: RACES[DEFAULT_RACE_KEY].date,
+        displayDate: RACES[DEFAULT_RACE_KEY].displayDate
     };
 }
 
@@ -408,7 +414,8 @@ function saveRaceSettings(raceKey) {
     const settings = {
         raceKey,
         name: RACES[raceKey].name,
-        date: RACES[raceKey].date
+        date: RACES[raceKey].date,
+        displayDate: RACES[raceKey].displayDate
     };
     localStorage.setItem('raceSettings', JSON.stringify(settings));
     updateRaceDisplay();
@@ -430,7 +437,10 @@ function updateRaceDisplay() {
     const dateDisplayEl = document.getElementById('raceDateDisplay');
     if (dateDisplayEl) {
         const raceDate = new Date(settings.date);
-        if (!isNaN(raceDate.getTime())) {
+        if (settings.displayDate) {
+            // Fixed label: the race date must not shift with the viewer's timezone
+            dateDisplayEl.textContent = settings.displayDate;
+        } else if (!isNaN(raceDate.getTime())) {
             const year = raceDate.getFullYear();
             const month = raceDate.getMonth() + 1;
             const day = raceDate.getDate();
